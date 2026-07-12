@@ -1,0 +1,1376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marketing Content Prompt Library</title>
+<style>
+  :root{
+    --navy-900:#0B1B33;
+    --navy-800:#142A4D;
+    --navy:#1B3358;
+    --navy-100:#E9EEF6;
+    --crimson:#A6192E;
+    --crimson-dark:#7C1222;
+    --crimson-100:#F7E4E7;
+    --gold:#C9A227;
+    --gold-light:#F1E3B3;
+    --cream:#F7F4EC;
+    --paper:#FFFFFF;
+    --ink:#1E2430;
+    --muted:#6B7280;
+    --line:#E3DECF;
+    --font-display: Georgia, 'Iowan Old Style', 'Palatino Linotype', serif;
+    --font-body: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+    --font-mono: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--cream);
+    color:var(--ink);
+    font-family:var(--font-body);
+    line-height:1.55;
+  }
+  a{color:var(--crimson-dark);}
+
+  /* ===== Header ===== */
+  .topbar{
+    background:linear-gradient(180deg, var(--navy-900), var(--navy));
+    color:#fff;
+    padding:2.4rem 2rem 2rem;
+    position:relative;
+    overflow:hidden;
+  }
+  .topbar::after{
+    content:"";
+    position:absolute;
+    left:0; right:0; bottom:0;
+    height:4px;
+    background:linear-gradient(90deg, var(--gold) 0%, var(--crimson) 55%, var(--gold) 100%);
+  }
+  .eyebrow{
+    text-transform:uppercase;
+    letter-spacing:.14em;
+    font-size:.72rem;
+    color:var(--gold-light);
+    font-weight:600;
+    margin:0 0 .6rem;
+  }
+  .topbar h1{
+    font-family:var(--font-display);
+    font-weight:400;
+    font-size:2.3rem;
+    margin:0 0 .5rem;
+    max-width:780px;
+  }
+  .topbar p.sub{
+    color:#C9D2E3;
+    max-width:660px;
+    margin:0 0 1.4rem;
+    font-size:.98rem;
+  }
+  .stat-row{
+    display:flex;
+    gap:2.2rem;
+    flex-wrap:wrap;
+    margin-top:1.2rem;
+  }
+  .stat{
+    border-left:2px solid var(--gold);
+    padding-left:.7rem;
+  }
+  .stat .num{
+    font-family:var(--font-display);
+    font-size:1.5rem;
+    display:block;
+    color:#fff;
+  }
+  .stat .lbl{
+    font-size:.72rem;
+    text-transform:uppercase;
+    letter-spacing:.08em;
+    color:#A9B6CC;
+  }
+
+  /* pulse divider */
+  .pulse{
+    width:100%;
+    height:26px;
+    display:block;
+    margin:0;
+  }
+  .pulse path{
+    fill:none;
+    stroke:var(--gold);
+    stroke-width:1.5;
+    opacity:.55;
+  }
+
+  /* ===== Layout ===== */
+  .layout{
+    display:grid;
+    grid-template-columns:260px 1fr;
+    max-width:1180px;
+    margin:0 auto;
+    gap:0;
+    align-items:start;
+  }
+  @media (max-width:860px){
+    .layout{grid-template-columns:1fr;}
+    .sidebar{position:static !important; order:2;}
+  }
+
+  .sidebar{
+    position:sticky;
+    top:0;
+    padding:1.6rem 1.2rem 2rem 2rem;
+    align-self:start;
+  }
+  .sidebar h3{
+    font-size:.72rem;
+    text-transform:uppercase;
+    letter-spacing:.1em;
+    color:var(--muted);
+    margin:0 0 .8rem;
+  }
+  .cat-link{
+    display:flex;
+    justify-content:space-between;
+    gap:.5rem;
+    padding:.5rem .6rem;
+    border-radius:6px;
+    color:var(--navy-800);
+    text-decoration:none;
+    font-size:.86rem;
+    margin-bottom:.15rem;
+    border-left:3px solid transparent;
+  }
+  .cat-link:hover{background:var(--navy-100);}
+  .cat-link.active{
+    background:var(--navy-100);
+    border-left:3px solid var(--crimson);
+    font-weight:600;
+  }
+  .cat-link .n{color:var(--muted); font-size:.78rem;}
+
+  .search-box{
+    width:100%;
+    padding:.55rem .7rem;
+    border:1px solid var(--line);
+    border-radius:6px;
+    font-size:.85rem;
+    margin-bottom:1.2rem;
+    background:#fff;
+    font-family:var(--font-body);
+  }
+  .search-box:focus{outline:2px solid var(--gold); border-color:var(--gold);}
+
+  .howto{
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:8px;
+    padding:.9rem 1rem;
+    margin-top:1.6rem;
+    font-size:.8rem;
+    color:var(--muted);
+  }
+  .howto b{color:var(--navy-800); display:block; margin-bottom:.35rem; font-size:.78rem; text-transform:uppercase; letter-spacing:.06em;}
+  .howto ol{margin:0; padding-left:1.1rem;}
+  .howto li{margin-bottom:.25rem;}
+
+  /* ===== Main ===== */
+  .main{
+    padding:1.6rem 2rem 4rem 1.6rem;
+  }
+  .toolbar{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:1rem;
+    flex-wrap:wrap;
+    margin-bottom:1.2rem;
+  }
+  .count-line{font-size:.85rem; color:var(--muted);}
+  .expand-all-btn{
+    background:#fff;
+    border:1px solid var(--navy);
+    color:var(--navy);
+    padding:.4rem .9rem;
+    border-radius:6px;
+    font-size:.8rem;
+    cursor:pointer;
+  }
+  .expand-all-btn:hover{background:var(--navy); color:#fff;}
+
+  .category-section{
+    margin-bottom:2.4rem;
+    scroll-margin-top:1rem;
+  }
+  .category-head{
+    display:flex;
+    align-items:baseline;
+    gap:.6rem;
+    border-bottom:2px solid var(--navy);
+    padding-bottom:.4rem;
+    margin-bottom:1.1rem;
+  }
+  .category-head h2{
+    font-family:var(--font-display);
+    font-size:1.35rem;
+    color:var(--navy-900);
+    margin:0;
+    font-weight:400;
+  }
+  .category-head .count-pill{
+    background:var(--crimson-100);
+    color:var(--crimson-dark);
+    font-size:.72rem;
+    font-weight:600;
+    padding:.15rem .55rem;
+    border-radius:100px;
+  }
+
+  .card{
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:10px;
+    margin-bottom:.85rem;
+    overflow:hidden;
+  }
+  .card-head{
+    display:flex;
+    align-items:center;
+    gap:.9rem;
+    padding:.85rem 1.1rem;
+    cursor:pointer;
+  }
+  .card-head:hover{background:var(--navy-100);}
+  .card-id{
+    font-family:var(--font-display);
+    color:var(--gold);
+    font-size:1rem;
+    min-width:26px;
+  }
+  .card-title-wrap{flex:1;}
+  .card-title{
+    font-weight:600;
+    font-size:.98rem;
+    color:var(--navy-900);
+    margin:0 0 .12rem;
+  }
+  .card-blurb{
+    font-size:.83rem;
+    color:var(--muted);
+    margin:0;
+  }
+  .chev{
+    color:var(--muted);
+    transition:transform .15s ease;
+    font-size:.8rem;
+  }
+  .card.open .chev{transform:rotate(180deg);}
+
+  .card-body{
+    display:none;
+    padding:0 1.1rem 1.1rem;
+    border-top:1px dashed var(--line);
+  }
+  .card.open .card-body{display:block;}
+
+  .prompt-box{
+    background:var(--navy-900);
+    color:#E9EEF6;
+    font-family:var(--font-mono);
+    font-size:.8rem;
+    line-height:1.6;
+    padding:1rem 1.1rem;
+    border-radius:8px;
+    white-space:pre-wrap;
+    margin:1rem 0 .7rem;
+  }
+  .prompt-box mark{
+    background:none;
+    color:var(--gold-light);
+    font-weight:600;
+  }
+  .copy-btn{
+    background:var(--crimson);
+    color:#fff;
+    border:none;
+    padding:.45rem 1rem;
+    border-radius:6px;
+    font-size:.8rem;
+    cursor:pointer;
+    font-weight:600;
+  }
+  .copy-btn:hover{background:var(--crimson-dark);}
+  .copy-btn.copied{background:#2E7D4F;}
+
+  .pro-tip{
+    margin-top:.8rem;
+    font-size:.82rem;
+    color:var(--navy-800);
+    background:var(--gold-light);
+    border-left:3px solid var(--gold);
+    padding:.6rem .8rem;
+    border-radius:4px;
+  }
+  .pro-tip b{color:var(--navy-900);}
+
+  .empty-state{
+    text-align:center;
+    padding:3rem 1rem;
+    color:var(--muted);
+    font-size:.9rem;
+  }
+
+  footer{
+    text-align:center;
+    color:var(--muted);
+    font-size:.78rem;
+    padding:1.5rem;
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <p class="eyebrow">Universal &middot; Any brand, any industry</p>
+  <h1>Marketing Content Prompt Library</h1>
+  <p class="sub">A working set of Claude prompts for marketing and content teams — blog writing, LinkedIn and social, content audits, research, product pages, CTAs, email outreach, strategy, and QA checklists. Every prompt uses placeholders so you can drop in your own brand, product, audience, and industry.</p>
+  <div class="stat-row">
+    <div class="stat"><span class="num" id="totalCount">0</span><span class="lbl">Prompts</span></div>
+    <div class="stat"><span class="num" id="catCount">0</span><span class="lbl">Categories</span></div>
+    <div class="stat"><span class="num">Any industry</span><span class="lbl">Fully reusable</span></div>
+  </div>
+</div>
+<svg class="pulse" viewBox="0 0 1180 26" preserveAspectRatio="none"><path d="M0,13 L360,13 L380,3 L400,23 L420,13 L1180,13"/></svg>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <input type="text" class="search-box" id="searchBox" placeholder="Search prompts…">
+    <h3>Categories</h3>
+    <div id="catList"></div>
+    <div class="howto">
+      <b>How to use this</b>
+      <ol>
+        <li>Find a prompt, click to expand it.</li>
+        <li>Click <b>Copy Prompt</b> to copy clean text.</li>
+        <li>Replace every <mark style="background:none;color:var(--crimson-dark);">==[PLACEHOLDER]==</mark> with your details.</li>
+        <li>Paste into Claude and iterate on the draft.</li>
+      </ol>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="toolbar">
+      <span class="count-line" id="countLine"></span>
+      <button class="expand-all-btn" id="expandAllBtn">Expand all</button>
+    </div>
+    <div id="results"></div>
+    <div class="empty-state" id="emptyState" style="display:none;">No prompts match your search. Try a different keyword.</div>
+  </main>
+</div>
+
+<footer>A reusable Claude prompt library for marketing and content teams &middot; works for any brand or industry</footer>
+
+<script>
+const DATA = [
+{
+  id:"blog", name:"Blog & Long-Form Content",
+  prompts:[
+  {t:"Stats-Forward First Draft", b:"Scaffold a new blog post around a hard-hitting industry stat.",
+  p:`Act as a senior content strategist writing for ==[COMPANY NAME]==, a ==[INDUSTRY, e.g., fintech / healthcare / B2B SaaS]== company whose product is ==[PRODUCT/SERVICE NAME]==.
+
+Write a first draft blog post on: ==[TOPIC]==
+
+Context:
+- Target audience: ==[e.g., IT directors / small business owners / marketing managers]==
+- Opening hook: lead with a specific, sourced statistic about ==[PAIN POINT]==
+- Key points to cover: ==[LIST 3-5 BULLET POINTS]==
+- Tone: ==[e.g., conversational-yet-authoritative, playful, formal]==
+- Length: ==[e.g., 800-1000 words]==
+
+Structure: stat-driven hook → the real cost of the problem → how ==[PRODUCT/SERVICE]== changes the outcome → what this looks like in practice → a clear call to action linking to ==[WEBSITE URL]==. Use H2 subheads, short paragraphs, and no more than one stat per paragraph.`,
+  tip:"Paste your own recent benchmark numbers so the hook is sourced, not generic."},
+
+  {t:"Reframe a Report as a Narrative Story", b:"Turn dry data or a compliance report into a story-driven article.",
+  p:`You are a content strategist for ==[COMPANY NAME]==. I have a data-heavy or research-heavy document that needs to become a narrative-style blog article for ==[AUDIENCE]==.
+
+Source material:
+==[PASTE REPORT, RESEARCH NOTES, OR RAW DATA HERE]==
+
+Reframe this as a story:
+1. Open with a relatable scenario (a fictional but realistic ==[CUSTOMER TYPE, e.g., small business, hospital, retailer]== named ==[NAME]==) facing the exact problem the data describes
+2. Walk through what happens when the problem goes unaddressed, grounded in the real stats from the source material
+3. Introduce the turning point: how ==[PRODUCT/SERVICE]== changes the outcome
+4. Close with a "before and after" summary and a CTA to ==[WEBSITE URL]==
+
+Keep the tone conversational-yet-authoritative. Do not fabricate any statistics beyond what's in the source material.`,
+  tip:"Works well for any dense whitepaper, survey, or research report you want to make readable."},
+
+  {t:"SEO Long-Form Article", b:"Write a full SEO-optimized article targeting a primary keyword.",
+  p:`You are an SEO content strategist for ==[COMPANY NAME]==. Write a long-form SEO article targeting the primary keyword: ==[PRIMARY KEYWORD]==
+
+Context:
+- Secondary keywords to weave in naturally: ==[LIST 3-5]==
+- Target audience: ==[DESCRIBE]==
+- Search intent: ==[informational / comparison / commercial]==
+- Word count: ==[e.g., 1200-1500 words]==
+
+Structure:
+1. Meta title (under 60 characters) and meta description (under 155 characters)
+2. H1 with primary keyword
+3. Intro that hooks with a stat and states what the reader will learn
+4. 4-6 H2 sections building a complete answer to the search intent, each with the keyword or a close variant
+5. A comparison or checklist element where relevant
+6. FAQ section (3-4 questions) for featured snippet eligibility
+7. Closing CTA linking to ==[WEBSITE URL]==
+
+Tone: ==[e.g., conversational-yet-authoritative]==. Avoid keyword stuffing; prioritize genuinely useful information.`,
+  tip:"Run the draft through an SEO/readability checker afterward to confirm E-E-A-T signals and structure before publishing."},
+
+  {t:"Ghostwrite in an Executive's Voice", b:"Draft an article or LinkedIn-length piece in a named exec's voice.",
+  p:`You are ghostwriting for ==[EXECUTIVE NAME AND TITLE]== at ==[COMPANY NAME]==.
+
+Topic: ==[TOPIC OR POINT OF VIEW TO ARGUE]==
+Format: ==[e.g., LinkedIn article, blog post, conference recap]==
+Audience: ==[DESCRIBE]==
+
+Voice notes:
+- First person, direct, grounded in real operator/industry experience with ==[RELEVANT DOMAIN]==
+- Uses specific numbers and named frameworks rather than vague claims
+- Confident but not salesy; reads like a practitioner sharing hard-won insight, not a marketing brochure
+
+Source material / talking points to draw from:
+==[PASTE NOTES, DECK CONTENT, OR PAST QUOTES HERE]==
+
+Write a complete draft that opens with a strong point of view, supports it with 2-3 concrete examples or stats, and closes with a takeaway the reader can act on. Do not use em dashes.`,
+  tip:"Paste a few of the executive's past quotes as few-shot examples so the voice stays consistent across pieces."},
+
+  {t:"Turn a Webinar or Deck into a Blog Post", b:"Convert slide content and speaker notes into a publishable article.",
+  p:`You are a content strategist for ==[COMPANY NAME]==. Below is content from a presentation deck or webinar: ==[DECK/WEBINAR NAME]== presented by ==[SPEAKER]== at ==[EVENT]==.
+
+Deck content / speaker notes:
+==[PASTE SLIDE TEXT, NOTES, OR TRANSCRIPT HERE]==
+
+Convert this into a blog article that:
+1. Opens with the central metaphor or framework from the deck
+2. Explains the named framework(s) and benchmark statistics in plain language for readers who weren't in the room
+3. Preserves any direct quotes attributed to ==[SPEAKER]== accurately
+4. Organizes supporting points under clear H2 headings
+5. Closes with a CTA inviting readers to learn more at ==[WEBSITE URL]==
+
+Audience: ==[DESCRIBE]==. Tone: ==[e.g., conversational-yet-authoritative]==.`,
+  tip:"Works well right after any conference talk — get the deck turned into content while the framework is still fresh."},
+
+  {t:"Regulatory or Industry-Standard Explainer", b:"Write a compliance- or standards-focused piece for a regulated industry.",
+  p:`You are a subject-matter content writer for ==[COMPANY NAME]==. Write a blog article explaining ==[REGULATION / STANDARD / COMPLIANCE TOPIC]== for ==[INDUSTRY]== businesses in ==[REGION(S)/STATE(S) IF APPLICABLE]==.
+
+Include:
+1. A one-paragraph explanation of what the requirement is and why it exists
+2. A breakdown table: ==[JURISDICTION]== | Key Requirement | Deadline/Status | What Businesses Must Do
+3. Common compliance pitfalls organizations run into
+4. How ==[PRODUCT/SERVICE]== reduces manual compliance burden and error risk
+5. A closing CTA to ==[WEBSITE URL]==
+
+Audience: ==[DESCRIBE]==. Cite only verifiable regulatory facts; flag anything that should be double-checked before publishing rather than stating it with false confidence.`,
+  tip:"Always have a human subject-matter expert verify regulatory details before publishing — these change frequently."},
+
+  {t:"Repurpose One Article into Five Formats", b:"Turn a single long-form post into a multi-channel content set.",
+  p:`You are a content strategist for ==[COMPANY NAME]==. Below is a published blog article. Repurpose it into multiple formats without adding any new claims beyond what's in the source.
+
+Source article:
+==[PASTE FULL ARTICLE HERE]==
+
+Produce:
+1. A 3-post LinkedIn series (each post standalone, stats-forward hook, ending with a question or CTA)
+2. A 150-word email teaser driving traffic to the full article, with subject line
+3. A one-page "quick take" summary for a sales one-pager (bullet format)
+4. Five one-line social captions pulling out the most quotable stats
+5. A short video script outline (60-90 seconds) hitting the same core point
+
+Keep every version grounded in the source article's facts. Tone: ==[DESCRIBE HOUSE TONE]== throughout.`,
+  tip:"Great for squeezing more mileage out of research pieces and long-form guides you've already published."}
+  ]
+},
+{
+  id:"social", name:"LinkedIn & Social Media",
+  prompts:[
+  {t:"Thought-Leadership LinkedIn Post", b:"Executive-voice post built around a point of view.",
+  p:`You are ghostwriting a LinkedIn post for ==[EXECUTIVE NAME/TITLE]== at ==[COMPANY NAME]==.
+
+Topic / point of view: ==[TOPIC]==
+Supporting stat or example: ==[STAT OR ANECDOTE]==
+
+Write a LinkedIn post that:
+- Opens with a punchy, specific first line (no "I'm excited to announce" openers)
+- Makes one clear argument, not three diluted ones
+- Uses short paragraphs (1-2 sentences) and white space for mobile readability
+- Includes the supporting stat naturally, not as a stat dump
+- Ends with a question or a clear, low-friction CTA
+- Stays under 200 words
+
+Tone: ==[e.g., direct, practitioner-voiced, conversational-yet-authoritative]==. No hashtag stuffing — at most 3 relevant hashtags at the end.`,
+  tip:"Feed this the same talking points across a few posts and ask Claude to make each one argue a different angle so the feed doesn't repeat itself."},
+
+  {t:"Event Announcement Post", b:"Announce conference or trade show attendance with booth details.",
+  p:`Write a LinkedIn announcement post for ==[COMPANY NAME]=='s participation in ==[EVENT NAME]==, ==[DATES]==, ==[LOCATION]==, Booth ==[NUMBER]==.
+
+Context:
+- What ==[COMPANY NAME]== will be showcasing: ==[PRODUCT/SERVICE OR THEME]==
+- Why this event matters to the audience: ==[DESCRIBE]==
+- What attendees get by visiting the booth: ==[e.g., live demo, benchmark report, 1:1 conversation with the team]==
+
+Write a post that opens with a stat or bold claim relevant to the event's audience, states clearly where and when to find ==[COMPANY NAME]==, and closes with a direct CTA to book a meeting or visit the booth. Keep under 150 words. Suggest 3 relevant hashtags.`,
+  tip:"Write a 3-post cadence for this: a save-the-date, a mid-event live post, and a post-event recap — ask for all three in one go."},
+
+  {t:"Stat-Driven Hook Post", b:"Build a short post entirely around one striking statistic.",
+  p:`Write a short LinkedIn post for ==[COMPANY NAME]== built entirely around this statistic: ==[STAT]==
+
+Requirements:
+- First line is the stat itself or a provocative restatement of it
+- Second section explains what's actually causing the number (2-3 sentences)
+- Third section connects it to how ==[PRODUCT/SERVICE]== addresses the root cause, without being heavy-handed about the product
+- Close with a question that invites comments from ==[AUDIENCE]==
+- Under 120 words, short punchy lines, no jargon
+
+Tone: ==[DESCRIBE HOUSE TONE]==.`,
+  tip:"Keep a running list of every stat you've used in a post so you don't repeat the same hook within a quarter."},
+
+  {t:"Customer Story / Case Study Post", b:"Turn a customer win into a social proof post.",
+  p:`Write a LinkedIn post highlighting a customer outcome for ==[COMPANY NAME]==.
+
+Customer context (anonymize if needed): ==[DESCRIBE CUSTOMER TYPE/SIZE]==
+Problem before ==[PRODUCT/SERVICE]==: ==[DESCRIBE]==
+Result after implementation: ==[SPECIFIC METRIC]==
+
+Write the post as a mini before/after story:
+1. One-line hook naming the result
+2. Brief context on the problem (2 sentences)
+3. What changed (2-3 sentences, product-agnostic language first, then name the product)
+4. The outcome, stated as a specific number
+5. CTA inviting readers to see how it could work for them
+
+Keep it factual — do not invent quotes or numbers not provided above. Under 180 words.`,
+  tip:"If you don't have permission to name the customer yet, ask for an anonymized version and a named version side by side."},
+
+  {t:"Seasonal / Holiday Post Pair", b:"Write matching posts for existing customers vs. prospects.",
+  p:`Write two LinkedIn posts for ==[COMPANY NAME]== tied to ==[OCCASION, e.g., a holiday, fiscal year-end, industry awareness day]==.
+
+Post A — for existing customers:
+- Warm, appreciative tone, no sales pitch
+- Acknowledge the shared mission or relationship
+- Keep it under 80 words
+
+Post B — for prospects:
+- Use the occasion as a light thematic hook
+- Transition into a genuine value point about ==[PRODUCT/SERVICE]==
+- Include a CTA to ==[WEBSITE URL]==
+- Under 130 words
+
+Both posts should feel distinct from each other, not the same copy with swapped CTAs. Tone: warm but not saccharine; professional.`,
+  tip:"Reuse this pattern for every major holiday or company milestone on your calendar."},
+
+  {t:"Carousel / Multi-Slide Post Outline", b:"Plan a LinkedIn document carousel slide by slide.",
+  p:`You are planning a LinkedIn carousel (PDF/document post) for ==[COMPANY NAME]== on the topic: ==[TOPIC]==
+
+Audience: ==[DESCRIBE]==
+Number of slides: ==[e.g., 8]==
+
+For each slide, provide:
+- Slide number
+- Headline (under 8 words, big and scannable)
+- Supporting text (1-2 short lines max)
+- Visual direction (what should appear on the slide: icon, stat callout, simple diagram)
+
+Slide 1 should be a cover slide with a hook headline. The final slide should be a CTA slide directing to ==[WEBSITE URL]==. Keep the whole carousel skimmable in under 45 seconds.`,
+  tip:"Hand this outline to your design tool of choice (Canva, PowerPoint, etc.) to build the actual slide visuals once the copy is approved."},
+
+  {t:"Comment & Engagement Response Draft", b:"Draft a thoughtful reply to a comment on a company post.",
+  p:`You are responding on behalf of ==[COMPANY NAME]== to a LinkedIn comment.
+
+Original post topic: ==[TOPIC]==
+Comment received: ==[PASTE COMMENT]==
+Who's replying: ==[e.g., the brand account / a named executive]==
+
+Draft a reply that:
+- Genuinely engages with what the commenter said rather than pivoting straight to a pitch
+- Adds one useful piece of information or a follow-up question
+- Only mentions ==[PRODUCT/SERVICE]== if it's directly relevant to what they asked
+- Stays under 60 words, in a warm, conversational tone
+
+If the comment is critical or skeptical, respond with curiosity rather than defensiveness.`,
+  tip:"Never let a substantive comment go unanswered for more than a few hours — engagement compounds reach."}
+  ]
+},
+{
+  id:"audit", name:"Content Audit & SEO",
+  prompts:[
+  {t:"Content Gap Analysis", b:"Find missing topics across the existing blog and content bank.",
+  p:`You are a senior content strategist performing a content audit for ==[COMPANY NAME]=='s blog.
+
+Existing content inventory:
+==[PASTE LIST OF TITLES + BRIEF DESCRIPTIONS, OR PASTE YOUR TOPIC BANK]==
+
+Target audiences: ==[LIST]==
+Flagship priority topics: ==[LIST]==
+
+Perform a gap analysis:
+1. Coverage gaps: topics or buyer questions with no existing content
+2. Redundancy: pieces that overlap and could be consolidated
+3. Outdated content: likely-stale pieces based on title/date
+4. Priority recommendations: top 5 new pieces to write next, with justification tied to the flagship priority topics
+5. Quick wins: 3 existing pieces that could be refreshed with minimal effort for outsized impact
+
+Use a brief internal brainstorm before the final answer to map the buyer journey stages this content should cover.`,
+  tip:"Export your editorial calendar as the inventory input for a faster, more accurate audit."},
+
+  {t:"Keyword Cluster & Topic Bank Builder", b:"Build a topic cluster around a pillar keyword.",
+  p:`You are an SEO strategist for ==[COMPANY NAME]==. Build a keyword cluster and topic bank around the pillar topic: ==[PILLAR TOPIC]==
+
+Requirements:
+1. One pillar page keyword (highest volume, most competitive)
+2. 8-10 supporting cluster keywords (long-tail, lower competition, each mapped to a specific buyer question)
+3. For each cluster keyword: search intent (informational/commercial/comparison), suggested content format (blog, guide, comparison page, FAQ), and a one-line content angle specific to ==[INDUSTRY]==
+4. Internal linking plan: how the cluster pages should link back to the pillar page
+
+Ground every suggestion in real buyer language ==[AUDIENCE]== would actually search, not generic marketing phrasing.`,
+  tip:"Pair this with a keyword research tool for deeper volume and competition data before finalizing the plan."},
+
+  {t:"On-Page SEO Audit of a Published Article", b:"Score and improve an existing article's on-page SEO.",
+  p:`You are an SEO auditor. Review the article below for on-page SEO health.
+
+Target keyword: ==[KEYWORD]==
+Article:
+==[PASTE ARTICLE HERE]==
+
+Audit and score (out of 100) on:
+1. Title tag and meta description effectiveness
+2. Keyword placement (H1, first 100 words, subheads)
+3. Header structure and scannability
+4. Internal and external linking opportunities
+5. Content depth versus top-ranking competitors for this keyword
+6. Featured-snippet eligibility (is there a clear, quotable answer near the top?)
+
+Output: overall score, top 5 priority fixes ranked by impact, and a rewritten title tag + meta description.`,
+  tip:"Re-run this audit any time a page's rankings drop or every 6-12 months for evergreen pages."},
+
+  {t:"Competitor Content Teardown", b:"Analyze how a competitor covers the same topic.",
+  p:`You are a competitive content analyst for ==[COMPANY NAME]==. Compare our content approach to a competitor's on the topic of ==[TOPIC]==.
+
+Our article/page: ==[PASTE OR SUMMARIZE OUR CONTENT]==
+Competitor article/page: ==[PASTE OR SUMMARIZE COMPETITOR CONTENT, or provide the URL]==
+
+Compare:
+1. Depth and specificity of claims (who backs up statements with data?)
+2. Structure and scannability
+3. Differentiation: what does the competitor emphasize that we don't, and vice versa
+4. Tone and audience fit for ==[AUDIENCE]==
+5. Recommendation: 3 specific changes to make our piece more competitive without copying their structure or language
+
+Do not reproduce competitor text verbatim; summarize and paraphrase only.`,
+  tip:"Use this before any major rewrite of a pillar page to make sure you're not just matching the competition but beating it on specificity."},
+
+  {t:"E-E-A-T & AI Citation Readiness Check", b:"Assess whether content is likely to be cited by AI search tools.",
+  p:`You are auditing content for ==[COMPANY NAME]== on E-E-A-T (Experience, Expertise, Authoritativeness, Trustworthiness) and AI-citation readiness.
+
+Article:
+==[PASTE ARTICLE HERE]==
+
+Assess:
+1. Experience signals: does the content show real operational knowledge of ==[INDUSTRY/DOMAIN]==, or does it read generically?
+2. Expertise signals: are claims attributed to named experts or backed by specific data?
+3. Authoritativeness: does the piece link to or reference credible external sources appropriately?
+4. Trustworthiness: are statistics sourced, and is anything overstated?
+5. AI citation readiness: does the piece contain clear, quotable, well-structured answers that an AI search summary could lift?
+
+Give a score for each dimension and 3 concrete edits that would most improve citation likelihood.`,
+  tip:"Run this on your highest-traffic pages first since they have the most to gain or lose from AI-search visibility."},
+
+  {t:"Content Refresh Prioritization", b:"Rank older content by how urgently it needs updating.",
+  p:`You are a content operations lead for ==[COMPANY NAME]==. Below is a list of existing articles with publish dates and topics.
+
+==[PASTE LIST: TITLE | PUBLISH DATE | TOPIC | TRAFFIC OR PERFORMANCE NOTES IF KNOWN]==
+
+Rank these articles by refresh priority using this criteria:
+1. Likely factual staleness (regulatory, statistical, or product-related content ages fastest)
+2. Alignment with current flagship priorities: ==[LIST]==
+3. Estimated traffic or lead-gen value if refreshed
+
+Output a prioritized table: Rank | Title | Why It Needs Refreshing | Suggested Update (light edit / stat refresh / full rewrite)`,
+  tip:"Do this quarterly — content that was accurate a year ago may cite outdated stats, prices, or rules today."}
+  ]
+},
+{
+  id:"research", name:"Research & Market Intelligence",
+  prompts:[
+  {t:"Industry Stat Roundup", b:"Compile current statistics on a specific pain point for use across content.",
+  p:`You are a research assistant for ==[COMPANY NAME]=='s content team. Compile current, well-sourced statistics on: ==[TOPIC]==
+
+For each statistic, provide:
+- The exact stat
+- The source and publication year
+- A one-line note on how it could be used (e.g., "strong for a blog hook" or "better for an internal deck")
+
+Find at least 8 distinct, credible statistics. Flag anything you can't verify with a reliable source rather than presenting it as fact. Group them under thematic subheads relevant to ==[INDUSTRY]==.`,
+  tip:"Always search for current data rather than relying on memory — industry stats shift year over year."},
+
+  {t:"Persona & Buyer Journey Research", b:"Build or refresh a detailed buyer persona.",
+  p:`You are a B2B/B2C marketing strategist. Build a detailed buyer persona for ==[COMPANY NAME]=='s ==[PRODUCT/SERVICE]==.
+
+Persona to build: ==[ROLE OR CUSTOMER TYPE]==
+
+Include:
+1. Role summary and typical responsibilities or daily context
+2. Top 3 daily frustrations related to ==[RELEVANT PROBLEM AREA]==
+3. What triggers them to start looking for a solution
+4. Objections they're likely to raise about adopting ==[PRODUCT/SERVICE]==
+5. Where they consume information (channels, publications, communities)
+6. Buyer journey stages: what content or message resonates at awareness, consideration, and decision stages
+7. Language they actually use (avoid vendor jargon) when describing their problems
+
+Ground this in realistic operational context for ==[INDUSTRY]==, not generic assumptions.`,
+  tip:"Revisit personas every couple of quarters — market conditions and buyer priorities shift faster than most teams expect."},
+
+  {t:"Competitor Positioning Research", b:"Map how competitors position themselves in the market.",
+  p:`You are a competitive intelligence researcher for ==[COMPANY NAME]==. Research and summarize how ==[COMPETITOR NAME(S)]== position their ==[PRODUCT CATEGORY]== products.
+
+For each competitor, summarize:
+1. Core value proposition and tagline
+2. Primary audience they target
+3. Key features they emphasize most
+4. Pricing/packaging signals if publicly available
+5. Content and messaging tone
+6. Apparent gaps or weaknesses in their positioning
+
+Close with a short section on how ==[COMPANY NAME]== can differentiate against these positions without disparaging competitors by name in external content.`,
+  tip:"Search for recent competitor announcements or funding news before finalizing — positioning shifts fast in most industries."},
+
+  {t:"Regulatory / Industry Standard Research Brief", b:"Summarize a regulatory or standards topic relevant to your industry.",
+  p:`You are a research analyst supporting ==[COMPANY NAME]=='s content team. Research and summarize: ==[REGULATORY OR STANDARDS TOPIC]==
+
+Provide:
+1. Plain-language summary of what's changing or in effect
+2. Who it affects (which business types, which regions if applicable)
+3. Key deadlines
+4. Practical operational impact for affected businesses
+5. How ==[PRODUCT/SERVICE]== can help organizations stay compliant or ahead of the requirement
+6. Sources, with publication dates
+
+Search for the most current information rather than relying on memory, since rules and standards change frequently. Flag anything uncertain rather than stating it with false confidence.`,
+  tip:"Regulatory content is high-stakes — always have a subject-matter expert or legal review before publishing dates or requirements."},
+
+  {t:"Voice-of-Customer Synthesis", b:"Turn raw customer feedback or call notes into content-ready insights.",
+  p:`You are synthesizing voice-of-customer input for ==[COMPANY NAME]=='s content team.
+
+Raw input (call notes, survey responses, support tickets, sales call transcripts):
+==[PASTE RAW NOTES HERE]==
+
+Extract and organize:
+1. Top 5 recurring pain points, in customers' own words where possible
+2. Most common objections raised before purchase
+3. Language patterns: how customers describe their problems (useful for headline and hook writing)
+4. Success moments: specific outcomes customers mentioned after adopting ==[PRODUCT/SERVICE]==
+5. Content opportunities: 3 blog or social topics this feedback suggests you should cover
+
+Do not fabricate quotes; only use language present in the source material.`,
+  tip:"This is a great input for both the content calendar and for building more authentic case study copy."},
+
+  {t:"Industry Trend Report Summary", b:"Summarize recent trends for content ideation purposes.",
+  p:`You are a research analyst for ==[COMPANY NAME]=='s content team. Research and summarize the most significant recent trends in ==[TOPIC AREA / INDUSTRY]==
+
+Provide:
+1. 4-6 key trends, each with a one-paragraph explanation and a supporting stat or source
+2. Why each trend matters specifically to ==[AUDIENCE]==
+3. Content angle suggestions: how each trend could become a blog post, LinkedIn post, or webinar topic
+4. Any trend where ==[PRODUCT/SERVICE]== is a particularly strong fit for the narrative
+
+Search for current sources; do not rely solely on prior knowledge given how quickly this space moves.`,
+  tip:"Use this quarterly to feed the editorial calendar and keep content ideas grounded in what's actually happening in your industry."}
+  ]
+},
+{
+  id:"product", name:"Product Page Creator",
+  prompts:[
+  {t:"New Product Page From Scratch", b:"Draft a complete landing/product page for any product or service.",
+  p:`You are a product marketing writer for ==[COMPANY NAME]==. Write a complete product page for: ==[PRODUCT/SERVICE NAME]==
+
+Context:
+- What the product does: ==[DESCRIBE IN 1-2 SENTENCES]==
+- Target audience: ==[DESCRIBE]==
+- Core problem it solves: ==[DESCRIBE]==
+- Key features: ==[LIST 4-6]==
+- Proof points: ==[STATS OR CUSTOMER RESULTS IF AVAILABLE]==
+
+Structure the page:
+1. Hero: headline (outcome-focused, not feature-focused), subheadline, primary CTA
+2. Problem section: the cost of the status quo, stats-forward
+3. Solution section: how the product works, in plain operational language
+4. Feature-benefit breakdown (see the Feature-Benefit Translation Table prompt for detail)
+5. Proof section: stats, results, or a customer quote placeholder
+6. FAQ (3-4 questions)
+7. Closing CTA section
+
+Tone: ==[e.g., conversational-yet-authoritative]==, written for a busy buyer, not a developer.`,
+  tip:"Write the hero headline last — it should distill the strongest line from the rest of the draft."},
+
+  {t:"Feature-Benefit Translation Table", b:"Turn a feature list into buyer-facing benefit language.",
+  p:`You are a product marketer for ==[COMPANY NAME]==. Translate this feature list for ==[PRODUCT/SERVICE]== into buyer-facing benefit language for ==[AUDIENCE]==.
+
+Features:
+==[LIST RAW FEATURES/CAPABILITIES]==
+
+For each feature, output a table with columns:
+| Feature | What it does (plain language) | Why it matters to the buyer | One-line benefit statement (for use on a product page) |
+
+Avoid restating the feature as the benefit. Ground each benefit in a real outcome the buyer cares about: time saved, cost reduced, risk lowered, revenue gained, or a similar concrete result.`,
+  tip:"Feed the output table directly into the product page prompt above for consistent messaging."},
+
+  {t:"Product Page SEO Optimization", b:"Optimize an existing product page for organic search.",
+  p:`You are an SEO strategist reviewing a product page for ==[COMPANY NAME]==.
+
+Target keyword: ==[KEYWORD]==
+Current page copy:
+==[PASTE CURRENT PAGE COPY]==
+
+Provide:
+1. Optimized title tag and meta description
+2. Suggested H1 and H2 structure incorporating the keyword naturally
+3. A rewritten intro paragraph (first 100 words) that front-loads the keyword and the core value proposition
+4. 3 internal linking opportunities to related blog content
+5. Schema markup recommendation (e.g., Product, FAQ, or SoftwareApplication schema) with a brief note on what to include
+
+Keep all copy accurate to the current product capabilities; do not invent new features.`,
+  tip:"Check this against a live competitor product page for the same keyword to see what depth is needed to compete."},
+
+  {t:"Comparison Page: Us vs. the Alternative", b:"Build a comparison page contrasting your product with the status quo or a named competitor.",
+  p:`You are a product marketer for ==[COMPANY NAME]==. Write a comparison page: "==[PRODUCT/SERVICE]== vs. ==[ALTERNATIVE, e.g., a manual process, a competitor, doing nothing]=="
+
+Structure:
+1. Headline framing the core contrast
+2. A comparison table: Task/Criteria | ==[ALTERNATIVE]== | With ==[PRODUCT/SERVICE]==, covering at least 6 rows relevant to the buyer's decision
+3. A short narrative section on what the alternative actually costs in a typical month or year, stats-forward
+4. A "what changes on day one" section describing the transition experience
+5. CTA to request a demo or start a trial
+
+Ground every comparison point in realistic detail for ==[INDUSTRY]==, not generic marketing claims. If comparing to a named competitor, keep the tone factual and fair.`,
+  tip:"This format also works well repurposed as a one-pager for sales to use in live demos."},
+
+  {t:"Product FAQ Section", b:"Write a buyer-focused FAQ for a product page.",
+  p:`You are writing the FAQ section for ==[COMPANY NAME]=='s ==[PRODUCT/SERVICE]== product page.
+
+Audience: ==[DESCRIBE]==
+
+Write 8 FAQs covering:
+- Implementation and onboarding (2 questions)
+- Integration with existing tools/systems (2 questions)
+- Security, compliance, or trust (2 questions)
+- Pricing or ROI framing (1 question, without disclosing specific numbers unless provided)
+- Support and training (1 question)
+
+For each: write the question the way a skeptical buyer would actually ask it, and a direct 2-3 sentence answer that builds confidence without overpromising. Do not invent integrations or certifications not confirmed as accurate.`,
+  tip:"Pull the actual objections your sales team hears most often and turn those directly into FAQ questions."}
+  ]
+},
+{
+  id:"cta", name:"CTA Generator",
+  prompts:[
+  {t:"CTA Variations for a Blog Post", b:"Generate multiple CTA options for the end of an article.",
+  p:`You are a conversion copywriter for ==[COMPANY NAME]==. Below is a blog post. Generate 5 distinct closing CTA options.
+
+Article topic: ==[TOPIC]==
+Article summary: ==[1-2 SENTENCE SUMMARY]==
+Desired action: ==[e.g., book a demo, download a guide, visit product page]==
+Destination: ==[WEBSITE URL]==
+
+For each CTA option, provide:
+- CTA headline (under 10 words)
+- One supporting sentence
+- Button text (2-4 words, action verb first)
+
+Vary the angle across the 5: one urgency-based, one curiosity-based, one benefit-stated-directly, one social-proof-based, one question-based. Keep tone ==[DESCRIBE HOUSE TONE]==, never pushy.`,
+  tip:"Test 2-3 of these against each other on the same article over a month to see which angle actually converts."},
+
+  {t:"Landing Page CTA A/B Options", b:"Produce primary and secondary CTA pairs for a landing page.",
+  p:`You are a conversion copywriter for ==[COMPANY NAME]==. Write CTA options for a landing page promoting: ==[OFFER]==
+
+Audience: ==[DESCRIBE]==
+Primary desired action: ==[e.g., "Book a demo"]==
+Secondary lower-commitment action: ==[e.g., "Download a guide"]==
+
+Provide 3 versions of the primary CTA button + supporting microcopy line, and 3 versions of the secondary CTA button + supporting microcopy line. Each version should test a different psychological angle (urgency, specificity of outcome, low-friction framing). Keep button text to 2-4 words.`,
+  tip:"Always pair a high-commitment primary CTA with a genuinely low-friction secondary option for readers not ready to commit yet."},
+
+  {t:"Event CTA: Booth Visit or Demo Booking", b:"Write CTAs specific to driving conference booth traffic.",
+  p:`You are writing event-marketing CTAs for ==[COMPANY NAME]=='s presence at ==[EVENT NAME]==, Booth ==[NUMBER]==, ==[DATES]==.
+
+Write CTA copy for 3 contexts:
+1. Pre-event email/social: driving people to schedule a booth meeting in advance
+2. In-app or website banner during the event window: driving walk-up booth traffic
+3. Post-event follow-up: for people who didn't attend, offering an alternative way to see the demo
+
+Each CTA should include a headline, one supporting line, and button text. Make the pre-event version feel like it's worth blocking calendar time for, not just "stop by."`,
+  tip:"Send the pre-event CTA at least 2 weeks out and again 3 days before the event — booth meeting bookings drop off fast after that."},
+
+  {t:"Email CTA Button + Microcopy", b:"Write the CTA block for a marketing email.",
+  p:`You are writing the CTA section for a marketing email from ==[COMPANY NAME]==.
+
+Email topic: ==[TOPIC]==
+Recipient: ==[e.g., cold prospect / existing customer / event attendee]==
+Desired action: ==[e.g., book a call, read the article, register for the event]==
+
+Provide:
+1. Button text (2-4 words)
+2. One-line microcopy above the button reinforcing the value of clicking
+3. One-line microcopy below the button reducing friction (e.g., time commitment, no-obligation framing)
+4. An alternative plain-text link version for email clients that don't render buttons well
+
+Keep tone warm and low-pressure for existing customers; slightly more direct and benefit-led for cold prospects.`,
+  tip:"Always include the plain-text fallback link — some enterprise email clients strip button styling entirely."},
+
+  {t:"Urgency CTA for a Time-Bound Campaign", b:"Write a CTA that creates genuine urgency without gimmicks.",
+  p:`You are writing a CTA for a time-bound ==[COMPANY NAME]== campaign: ==[CAMPAIGN, e.g., early-bird pricing deadline, event registration cutoff]==
+
+Deadline: ==[DATE]==
+Audience: ==[DESCRIBE]==
+
+Write 3 CTA variations that create real urgency (tied to an actual deadline, not fake scarcity):
+- One framed around what they gain by acting now
+- One framed around what they avoid by acting now (a real cost of waiting, not fear-mongering)
+- One framed as a simple deadline reminder
+
+Each should include headline, one supporting sentence, and button text. Avoid manipulative urgency tactics (fake countdown claims, exaggerated scarcity) — the deadline should be real and clearly stated.`,
+  tip:"Genuine deadlines convert better long-term than manufactured urgency, which erodes trust with any audience."}
+  ]
+},
+{
+  id:"email", name:"Email & Outreach",
+  prompts:[
+  {t:"Single Cold Outreach Email", b:"Write one targeted cold email to a specific persona.",
+  p:`You are writing a cold outreach email for ==[COMPANY NAME]=='s ==[PRODUCT/SERVICE]==.
+
+Recipient persona: ==[DESCRIBE ROLE AND COMPANY TYPE]==
+Pain point to lead with: ==[DESCRIBE]==
+Sender: ==[NAME AND TITLE]==
+
+Write a short email (under 120 words) that:
+1. Opens with a specific, relevant observation or stat — not "I hope this finds you well"
+2. States the problem in the recipient's own operational language
+3. Offers a specific, low-friction next step (not "let's connect sometime")
+4. Includes a clear one-line CTA
+5. Signs off with sender's name and title
+
+Subject line: provide 3 options, each under 8 words.`,
+  tip:"Personalize the opening line with something specific to the recipient's company before sending — the template should never go out as-is."},
+
+  {t:"Multi-Email Cold Outreach Sequence", b:"Build a full multi-touch outreach campaign.",
+  p:`You are building a ==[NUMBER, e.g., 5-7]==-email cold outreach sequence for ==[COMPANY NAME]=='s ==[PRODUCT/SERVICE]==, targeting ==[PERSONA]==.
+
+Sequence framework:
+- Email 1: Pattern interrupt + core pain point, low-friction ask
+- Email 2: Proof point or stat, reframes the cost of inaction
+- Email 3: Short case example or customer outcome
+- Email 4: Address the most common objection directly
+- Email 5: Different angle — a resource offer instead of a meeting ask
+- Email 6 (if used): Brief, direct — "still worth a conversation?"
+- Final email: Breakup email — polite close-out that leaves the door open
+
+For each email: subject line (2-3 options), full body copy under 100 words, and the single CTA. Keep the voice consistent across the sequence and make each one stand alone if read out of sequence.`,
+  tip:"Pull benchmark stats and named frameworks from a recent executive deck or talk to make middle emails feel proprietary, not generic."},
+
+  {t:"Event Invitation Email", b:"Invite prospects to meet at a conference or trade show.",
+  p:`Write an event invitation email for ==[COMPANY NAME]=='s presence at ==[EVENT NAME]==, ==[DATES]==, ==[LOCATION]==, Booth ==[NUMBER]==.
+
+Recipient: ==[e.g., prospects in the target account list / existing customers attending the event]==
+Sender: ==[NAME/TITLE]==
+
+Write an email under 130 words that:
+1. Opens by naming the event and why it's relevant to the recipient's role
+2. States what ==[COMPANY NAME]== will be showcasing and why it's worth 15 minutes of their time
+3. Offers a specific scheduling CTA (e.g., a calendar link)
+4. Mentions the booth number for walk-ups as a backup option
+
+Subject line: 3 options under 8 words, at least one referencing the event by name.`,
+  tip:"Send this 2-3 weeks before the event and a shorter reminder version 3-4 days out."},
+
+  {t:"Post-Event Follow-Up Email", b:"Follow up with leads met at a conference.",
+  p:`Write a post-event follow-up email for ==[COMPANY NAME]== after ==[EVENT NAME]==.
+
+Recipient context: ==[e.g., "spoke briefly at the booth" or "attended our demo session"]==
+Sender: ==[NAME/TITLE]==
+
+Write an email under 100 words that:
+1. References the specific conversation or interaction (use a placeholder for the specific detail)
+2. Reinforces the one key point that seemed most relevant to them
+3. Offers a clear, low-friction next step (e.g., a 20-minute follow-up call, a resource link)
+4. Feels warm and personal, not templated
+
+Subject line: 2 options referencing the event or conversation specifically.`,
+  tip:"Send within 48 hours of the event — response rates drop sharply after the first few days."},
+
+  {t:"Nurture Email from an Executive Deck", b:"Build a nurture email around a framework from a talk or deck.",
+  p:`You are writing a nurture email for ==[COMPANY NAME]== based on a framework presented by ==[EXECUTIVE]== in ==[DECK/TALK NAME]== at ==[EVENT]==.
+
+Framework and key stats from the deck:
+==[PASTE FRAMEWORK NAME, KEY POINTS, AND BENCHMARK STATS]==
+
+Write a nurture email (under 150 words) that:
+1. Introduces the framework in plain language for someone who wasn't in the room
+2. Uses 1-2 of the benchmark stats to make the framework concrete
+3. Connects it to how ==[PRODUCT/SERVICE]== operationalizes the framework
+4. Includes a soft CTA (e.g., "want to see how this maps to your numbers?")
+
+Attribute the framework and any direct quotes accurately to ==[EXECUTIVE]==.`,
+  tip:"This is a reusable pattern any time an exec gives a talk — turn the deck into an outreach sequence while it's fresh."},
+
+  {t:"Customer Appreciation / Seasonal Mailer", b:"Write a warm, non-salesy note to existing customers.",
+  p:`Write a seasonal appreciation email from ==[COMPANY NAME]== to existing customers, tied to ==[OCCASION, e.g., a holiday, anniversary, end of year]==.
+
+Tone: warm, genuine, no sales pitch or CTA to buy anything
+Length: under 100 words
+
+Content:
+1. Acknowledge the occasion briefly
+2. Express genuine appreciation for the partnership
+3. Optional: a light mention of something the company is proud of this year/quarter, only if provided
+4. Close warmly, no CTA button — a simple sign-off is enough
+
+Additional context to include if relevant: ==[ANY SPECIFIC MILESTONE OR NOTE]==`,
+  tip:"Skip the CTA entirely on these — a genuine thank-you email with a sales ask undercuts the sentiment."},
+
+  {t:"Re-Engagement Email for Cold Leads", b:"Win back leads who went quiet.",
+  p:`Write a re-engagement email for ==[COMPANY NAME]== targeting leads who went quiet after initial interest in ==[PRODUCT/SERVICE]==.
+
+Last known context: ==[e.g., "downloaded a guide 3 months ago but didn't respond to follow-ups"]==
+
+Write an email under 110 words that:
+1. Acknowledges the time gap without being awkward about it
+2. Leads with something new since they last engaged (a stat, feature update, or industry shift) rather than just "checking in"
+3. Offers a genuinely low-friction next step
+4. Makes it easy to say no (e.g., "if now's not the right time, just let me know and I'll stop following up")
+
+Subject line: 2 options that don't sound like a generic "just checking in."`,
+  tip:"Making it easy to opt out counterintuitively increases response rates — it removes the guilt of ignoring the email."}
+  ]
+},
+{
+  id:"strategy", name:"Strategy & Planning",
+  prompts:[
+  {t:"90-Day Editorial Calendar", b:"Build a full quarter's content calendar.",
+  p:`You are a content strategist building a 90-day editorial calendar for ==[COMPANY NAME]=='s content.
+
+Flagship priority topics: ==[LIST]==
+Target audiences: ==[LIST]==
+Content bank to draw from: ==[PASTE TOPIC LIST OR CONTENT BANK IF AVAILABLE]==
+Cadence: ==[e.g., 2 blog posts/week, 5 LinkedIn posts/week, 1 email/week]==
+
+Build a week-by-week calendar covering the full 90 days, including:
+- Publish date, content type, title/topic, target audience, primary keyword (for blog), flagship priority tie-in (if any)
+- A balance across top/middle/bottom-of-funnel content
+- At least one seasonal or event-tied piece if any dates fall within the quarter: ==[LIST ANY KNOWN EVENTS/DATES]==
+
+Output as a table sorted by date.`,
+  tip:"Rebuild this every quarter rather than trying to plan a full year — priorities and industry news shift too fast."},
+
+  {t:"Content Bank / Topic Ideation", b:"Generate a large batch of content topic ideas.",
+  p:`You are a content strategist generating a topic bank for ==[COMPANY NAME]=='s content.
+
+Flagship priority areas: ==[LIST]==
+Audiences: ==[LIST]==
+Number of topics needed: ==[e.g., 40]==
+
+Generate a topic bank organized into these categories:
+- Top-of-funnel (educational, broad industry pain points)
+- Middle-of-funnel (comparison, how ==[PRODUCT/SERVICE]== solves specific problems)
+- Bottom-of-funnel (product-specific, case studies, ROI)
+- SEO-driven (topics targeting specific high-intent keywords)
+- Seasonal/timely (tied to known industry events, deadlines, or conferences)
+
+For each topic: working title, funnel stage, target audience, and a one-line content angle. Avoid duplicating topics already covered: ==[LIST EXISTING TOPICS IF ANY]==`,
+  tip:"Tag each topic with its flagship priority area so the editorial calendar can balance coverage evenly."},
+
+  {t:"Content Brief Generator", b:"Create a detailed writing brief for a single piece of content.",
+  p:`You are a content strategist creating a writing brief for ==[COMPANY NAME]==.
+
+Topic: ==[TOPIC]==
+Content type: ==[e.g., blog post, LinkedIn article, email sequence]==
+Target audience: ==[DESCRIBE]==
+Primary keyword (if SEO content): ==[KEYWORD]==
+
+Produce a complete content brief including:
+1. Working title (2-3 options)
+2. Target word count
+3. Search intent / reader goal
+4. Key points to cover (5-7 bullets)
+5. Suggested structure (H2 outline)
+6. Stats or sources to research before writing
+7. Tone and voice notes
+8. Primary CTA and destination
+9. Internal linking opportunities (related existing content)
+
+This brief should be complete enough to hand to a writer with no additional context.`,
+  tip:"Save approved briefs as templates — most fields stay similar across pieces targeting the same audience."},
+
+  {t:"Event/Conference Campaign Plan", b:"Plan the full content and outreach arc around a conference.",
+  p:`You are a marketing strategist planning ==[COMPANY NAME]=='s campaign around ==[EVENT NAME]==, ==[DATES]==, Booth ==[NUMBER]==.
+
+Build a campaign plan covering:
+1. Pre-event (4 weeks out): content and email cadence to drive booth meetings and awareness
+2. During event: real-time social posting plan, booth collateral needs
+3. Post-event (2 weeks after): follow-up email sequence and content recap plan
+4. Asset checklist: what needs to be created (announcement posts, invitation emails, one-pagers, follow-up sequence)
+5. Success metrics: what would make this campaign a win (meetings booked, leads captured, content engagement)
+
+Output as a week-by-week timeline with owners left as placeholders.`,
+  tip:"Build this plan at least 6 weeks before the event so pre-event content has time to actually drive meeting bookings."},
+
+  {t:"Quarterly Content Strategy Document", b:"Produce a strategic overview document for the quarter.",
+  p:`You are a senior content strategist producing a quarterly content strategy document for ==[COMPANY NAME]==.
+
+Context:
+- Quarter: ==[Q_ YEAR]==
+- Business priorities this quarter: ==[LIST]==
+- Known events/launches: ==[LIST]==
+- Performance notes from last quarter: ==[SUMMARIZE IF AVAILABLE]==
+
+Produce a document with these sections:
+1. Executive summary (3-4 sentences)
+2. Strategic priorities for the quarter, tied to business goals
+3. Audience focus and any shifts from last quarter
+4. Content pillars and flagship topics
+5. Channel mix and cadence
+6. Key campaigns/events to plan around
+7. Success metrics for the quarter
+8. Risks or open questions
+
+Write for an audience of internal stakeholders who need the "why" behind the plan, not just the calendar.`,
+  tip:"Use this as the cover document for the 90-day editorial calendar so stakeholders see strategy and execution together."},
+
+  {t:"Single-Asset Repurposing Plan", b:"Plan how one flagship asset becomes a multi-week content arc.",
+  p:`You are a content strategist planning how to repurpose one flagship asset across multiple weeks for ==[COMPANY NAME]==.
+
+Flagship asset: ==[e.g., a new research report, a major customer case study, an executive keynote]==
+Core insights/stats from the asset: ==[LIST 3-5]==
+
+Build a repurposing plan covering at least 4 weeks:
+- Week 1: launch content (blog post or announcement)
+- Week 2: social series pulling out individual stats/insights
+- Week 3: email nurture using the asset as a resource offer
+- Week 4: a follow-up piece going deeper on one insight from the asset
+
+For each week: content type, specific angle, and which audience it targets. Every piece should point back to the flagship asset or a related CTA.`,
+  tip:"This is how one strong research piece or keynote can fuel most of a month's content calendar without feeling repetitive."}
+  ]
+},
+{
+  id:"checklist", name:"Social & Content Checklists",
+  prompts:[
+  {t:"Pre-Publish Blog QA Checklist", b:"Run a final quality check before publishing an article.",
+  p:`You are a content editor running final QA on a blog post before publishing for ==[COMPANY NAME]==.
+
+Article:
+==[PASTE FULL ARTICLE HERE]==
+
+Check and report on each of the following, pass/fail with a note:
+1. Headline is specific and stats-forward, not generic
+2. Opening hook lands in the first 2 sentences
+3. All statistics are attributed to a source
+4. Tone matches house style throughout, no sections that drift into pure jargon
+5. Headers are scannable and logically ordered
+6. CTA is present, clear, and links to ==[WEBSITE URL]== or the correct destination
+7. No unverified claims about product capabilities
+8. Grammar, spelling, and formatting are clean
+
+End with a short list of the top 3 fixes needed before this is ready to publish.`,
+  tip:"Run this as the very last step before scheduling — catch issues here, not after the post is live."},
+
+  {t:"LinkedIn Post Pre-Publish Checklist", b:"Quality-check a social post before it goes live.",
+  p:`You are reviewing a LinkedIn post for ==[COMPANY NAME]== before it's published.
+
+Post draft:
+==[PASTE POST HERE]==
+
+Check:
+1. First line stops the scroll (specific, not a generic announcement opener)
+2. Formatting is mobile-friendly (short lines, white space, no dense paragraphs)
+3. Any stat included is accurate and sourced
+4. Tone matches the intended voice (==[e.g., brand account / specific executive]==)
+5. CTA or engagement prompt is present and clear
+6. Hashtags (if any) are relevant, max 3
+7. No claims that overstate product capabilities
+
+Give a pass/fail per item and one specific rewrite suggestion if anything fails.`,
+  tip:"Especially double-check tone consistency when a post is ghostwritten for a specific executive's voice."},
+
+  {t:"Email Campaign QA Checklist", b:"Final review before sending an email campaign.",
+  p:`You are reviewing an email before it sends for ==[COMPANY NAME]==.
+
+Email:
+==[PASTE SUBJECT LINE AND BODY]==
+
+Check:
+1. Subject line is specific and under 60 characters, not spammy
+2. Opening line earns the read (no generic "I hope this finds you well")
+3. The single CTA is clear and appears at least once, ideally twice (early and at the end)
+4. Tone matches the recipient type (cold prospect vs. existing customer vs. event attendee)
+5. No overstated claims about product capabilities or unverified statistics
+6. Personalization placeholders are clearly marked and won't accidentally send unfilled
+7. Mobile-friendly formatting (short paragraphs, scannable)
+
+Give pass/fail per item and flag anything that must be fixed before sending.`,
+  tip:"Placeholder leaks (an email sent with an unfilled ==[NAME]== tag) are one of the most common and embarrassing sending mistakes — always check for this."},
+
+  {t:"Brand Voice & Style Consistency Checklist", b:"Check any piece of content against your house style.",
+  p:`You are a brand editor checking content against ==[COMPANY NAME]=='s house style.
+
+Content to review:
+==[PASTE CONTENT HERE]==
+
+House style checklist:
+1. Tone matches the defined brand voice: ==[DESCRIBE, e.g., conversational-yet-authoritative]==
+2. Hooks are stats-forward where appropriate
+3. CTAs link clearly to ==[WEBSITE URL]== or the correct destination
+4. Product/brand names are used correctly and consistently: ==[LIST CORRECT NAMES]==
+5. Sentence structure stays clean and direct, matching your punctuation and formatting conventions
+6. Claims are grounded in real data, not vague superlatives ("best-in-class," "revolutionary") without support
+7. Language centers the audience's real context (==[INDUSTRY/AUDIENCE]==), not generic marketing phrasing
+
+Report pass/fail per item with specific line references for anything that fails.`,
+  tip:"Keep this checklist updated any time your house style evolves so every piece of content gets the same bar applied."},
+
+  {t:"Event Content Readiness Checklist", b:"Confirm every content asset is ready ahead of a conference.",
+  p:`You are a marketing operations lead confirming content readiness ahead of ==[COMPANY NAME]=='s presence at ==[EVENT NAME]==, ==[DATES]==.
+
+Confirm status (ready / in progress / not started) for each:
+1. Pre-event announcement post
+2. Pre-event invitation email(s)
+3. Booth signage/one-pager copy
+4. Live demo talking points or script
+5. In-event social posting plan
+6. Post-event follow-up email sequence
+7. Post-event recap content (blog or social)
+8. CTA links and calendar booking links all tested and working
+
+List this as a simple status table, and flag the single highest-risk item if any asset is at risk of missing the event date.`,
+  tip:"Run this checklist 2 weeks and again 3 days before the event — the second pass catches last-minute link or copy errors."}
+  ]
+}
+];
+
+let openAll = false;
+
+function renderSidebar(){
+  const catList = document.getElementById('catList');
+  catList.innerHTML = DATA.map(cat=>{
+    return `<a href="#cat-${cat.id}" class="cat-link" data-cat="${cat.id}">${cat.name} <span class="n">${cat.prompts.length}</span></a>`;
+  }).join('');
+}
+
+function highlightPlaceholders(text){
+  const escaped = text.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  return escaped.replace(/==\[([^\]]+)\]==/g, '<mark>==[$1]==</mark>');
+}
+
+function renderMain(filterText){
+  const results = document.getElementById('results');
+  const q = (filterText||'').trim().toLowerCase();
+  let totalShown = 0;
+  let html = '';
+
+  DATA.forEach(cat=>{
+    const matches = cat.prompts.filter(p=>{
+      if(!q) return true;
+      return (p.t+' '+p.b+' '+p.p).toLowerCase().includes(q);
+    });
+    if(matches.length===0) return;
+    totalShown += matches.length;
+
+    html += `<section class="category-section" id="cat-${cat.id}">
+      <div class="category-head"><h2>${cat.name}</h2><span class="count-pill">${matches.length}</span></div>`;
+
+    matches.forEach((p, idx)=>{
+      const num = (idx+1).toString().padStart(2,'0');
+      const cardId = cat.id+'-'+idx;
+      html += `<div class="card${openAll?' open':''}" id="card-${cardId}">
+        <div class="card-head" onclick="toggleCard('${cardId}')">
+          <span class="card-id">${num}</span>
+          <div class="card-title-wrap">
+            <p class="card-title">${p.t}</p>
+            <p class="card-blurb">${p.b}</p>
+          </div>
+          <span class="chev">&#9662;</span>
+        </div>
+        <div class="card-body">
+          <div class="prompt-box" id="prompt-${cardId}">${highlightPlaceholders(p.p)}</div>
+          <button class="copy-btn" onclick="copyPrompt('${cardId}', this)">Copy prompt</button>
+          <div class="pro-tip"><b>Pro tip:</b> ${p.tip}</div>
+        </div>
+      </div>`;
+    });
+    html += `</section>`;
+  });
+
+  results.innerHTML = html;
+  document.getElementById('emptyState').style.display = totalShown===0 ? 'block' : 'none';
+  document.getElementById('countLine').textContent = q
+    ? `Showing ${totalShown} matching prompt${totalShown===1?'':'s'}`
+    : `Showing all ${totalShown} prompts`;
+}
+
+function toggleCard(cardId){
+  document.getElementById('card-'+cardId).classList.toggle('open');
+}
+
+function copyPrompt(cardId, btn){
+  const el = document.getElementById('prompt-'+cardId);
+  const text = el.innerText;
+  const done = ()=>{
+    const original = btn.textContent;
+    btn.textContent = 'Copied!';
+    btn.classList.add('copied');
+    setTimeout(()=>{ btn.textContent = original; btn.classList.remove('copied'); }, 1500);
+  };
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done).catch(()=>{fallbackCopy(text, done);});
+  } else {
+    fallbackCopy(text, done);
+  }
+}
+
+function fallbackCopy(text, done){
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.position='fixed'; ta.style.opacity='0';
+  document.body.appendChild(ta);
+  ta.select();
+  try{ document.execCommand('copy'); }catch(e){}
+  document.body.removeChild(ta);
+  done();
+}
+
+document.getElementById('searchBox').addEventListener('input', (e)=>{
+  renderMain(e.target.value);
+});
+
+document.getElementById('expandAllBtn').addEventListener('click', ()=>{
+  openAll = !openAll;
+  document.getElementById('expandAllBtn').textContent = openAll ? 'Collapse all' : 'Expand all';
+  document.querySelectorAll('.card').forEach(c=>{
+    if(openAll) c.classList.add('open'); else c.classList.remove('open');
+  });
+});
+
+function updateHeaderStats(){
+  const total = DATA.reduce((sum,c)=>sum+c.prompts.length,0);
+  document.getElementById('totalCount').textContent = total;
+  document.getElementById('catCount').textContent = DATA.length;
+}
+
+renderSidebar();
+renderMain('');
+updateHeaderStats();
+</script>
+</body>
+</html>
